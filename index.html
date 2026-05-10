@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Mother's Day 💖</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffe5ec,#ffd6e0,#fff0f5);
+    height:100vh;
+    position:relative;
+}
+
+/* HOME PAGE */
+
+#homePage{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+h1{
+    font-size:4rem;
+    color:#ff5c8a;
+    margin-bottom:25px;
+    text-shadow:0 5px 15px rgba(255,92,138,0.2);
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff8fab;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 8px 20px rgba(255,143,171,0.3);
+}
+
+button:hover{
+    transform:scale(1.07);
+    background:#ff6f91;
+}
+
+/* SURPRISE PAGE */
+
+#surprisePage{
+    display:none;
+    width:100%;
+    height:100vh;
+    position:relative;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:40px;
+    padding:60px;
+}
+
+/* BALLOONS */
+
+.balloon{
+    width:95px;
+    height:120px;
+    border-radius:50%;
+    position:relative;
+    cursor:pointer;
+    animation:float 3s ease-in-out infinite;
+}
+
+.balloon::after{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:70px;
+    background:white;
+    top:120px;
+    left:50%;
+}
+
+.balloon:nth-child(1){ background:#ffb3c6; }
+.balloon:nth-child(2){ background:#ffc2d1; }
+.balloon:nth-child(3){ background:#ffcad4; }
+.balloon:nth-child(4){ background:#f4acb7; }
+.balloon:nth-child(5){ background:#ff8fab; }
+
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-20px); }
+    100%{ transform:translateY(0px); }
+}
+
+/* POPUP */
+
+#popup{
+    width:340px;
+    background:white;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    border-radius:25px;
+    padding:18px;
+    display:none;
+    z-index:100;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    animation:popup .4s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:translate(-50%,-50%) scale(0);
+    }
+    to{
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+
+#popup img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+#popup p{
+    margin-top:15px;
+    color:#ff5c8a;
+    line-height:1.6;
+    font-size:1rem;
+}
+
+/* CLOSE BUTTON */
+
+.close{
+    position:absolute;
+    top:10px;
+    right:18px;
+    font-size:1.8rem;
+    color:#ff5c8a;
+    cursor:pointer;
+}
+
+/* FINAL MESSAGE */
+
+#finalMessage{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:420px;
+    background:white;
+    padding:20px;
+    border-radius:30px;
+    text-align:center;
+    display:none;
+    z-index:200;
+    box-shadow:0 10px 40px rgba(0,0,0,0.15);
+    animation:popup .6s ease;
+}
+
+#finalMessage img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+#finalMessage h2{
+    margin-top:20px;
+    font-size:2.2rem;
+    color:#ff5c8a;
+    font-family:cursive;
+    text-shadow:0 4px 12px rgba(255,92,138,0.3);
+}
+
+/* FIREWORKS */
+
+.firework{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    animation:explode 1s linear forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:
+        translate(
+            calc((var(--x))*1px),
+            calc((var(--y))*1px)
+        );
+        opacity:0;
+    }
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:rise 6s linear infinite;
+    opacity:.7;
+}
+
+@keyframes rise{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+
+<div id="homePage">
+
+    <h1>Happy Mother's Day 💖</h1>
+
+    <button onclick="openSurprise()">
+        Surprise 🎁
+    </button>
+
+</div>
+
+<!-- SURPRISE PAGE -->
+
+<div id="surprisePage">
+
+    <div class="balloon" onclick="popBalloon(0,this)"></div>
+
+    <div class="balloon" onclick="popBalloon(1,this)"></div>
+
+    <div class="balloon" onclick="popBalloon(2,this)"></div>
+
+    <div class="balloon" onclick="popBalloon(3,this)"></div>
+
+    <div class="balloon" onclick="popBalloon(4,this)"></div>
+
+</div>
+
+<!-- POPUP -->
+
+<div id="popup">
+
+    <span class="close" onclick="closePopup()">
+        ×
+    </span>
+
+    <img id="popupImg">
+
+    <p id="popupText"></p>
+
+</div>
+
+<!-- FINAL MESSAGE -->
+
+<div id="finalMessage">
+
+    <img src="finalphoto.jpg">
+
+    <h2>Happy Mother's Day 💖</h2>
+
+</div>
+
+<!-- SONG -->
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* PHOTOS */
+
+const photos = [
+
+    "mom1.jpg",
+    "mom2.jpg",
+    "mom3.jpg",
+    "mom4.jpg",
+    "mom5.jpg"
+
+];
+
+/* NOTES */
+
+const notes = [
+
+    "nobody makes food tastier than you 💖",
+
+    "nobody emotional blackmails better than you 🌸",
+
+    "no one is smarter than you ✨",
+
+    "nobody can roast me better than you💕",
+
+    "nobody is prettier than you🥹(papa bhi nhi 😏)"
+
+];
+
+let poppedCount = 0;
+
+/* OPEN SURPRISE PAGE */
+
+function openSurprise(){
+
+    document.getElementById("homePage").style.display="none";
+
+    document.getElementById("surprisePage").style.display="flex";
+
+    document.getElementById("music").play();
+
+}
+
+/* POP BALLOON */
+
+function popBalloon(index,balloon){
+
+    balloon.style.visibility="hidden";
+
+    poppedCount++;
+
+    document.getElementById("popup").style.display="block";
+
+    document.getElementById("popupImg").src=photos[index];
+
+    document.getElementById("popupText").innerText=notes[index];
+
+    fireworks();
+
+}
+
+/* CLOSE POPUP */
+
+function closePopup(){
+
+    document.getElementById("popup").style.display="none";
+
+    if(poppedCount === 5){
+
+        document.getElementById("finalMessage").style.display="block";
+
+        fireworks();
+
+    }
+
+}
+
+/* FIREWORKS */
+
+function fireworks(){
+
+    for(let i=0;i<80;i++){
+
+        let firework=document.createElement("div");
+
+        firework.classList.add("firework");
+
+        firework.style.left=Math.random()*100+"vw";
+
+        firework.style.top=Math.random()*100+"vh";
+
+        firework.style.background=
+        ["#ff8fab","#ffc2d1","#ffcad4","#f4acb7","#ffffff"]
+        [Math.floor(Math.random()*5)];
+
+        firework.style.setProperty('--x',
+        (Math.random()-0.5)*300);
+
+        firework.style.setProperty('--y',
+        (Math.random()-0.5)*300);
+
+        document.body.appendChild(firework);
+
+        setTimeout(()=>{
+            firework.remove();
+        },1000);
+
+    }
+
+}
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="💖";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=
+    Math.random()*20+15+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+}
+
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
